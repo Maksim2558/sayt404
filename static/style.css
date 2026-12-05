@@ -1,0 +1,115 @@
+:root {
+    --bg: #0b0b0c;
+    --surface: #131315;
+    --border: #26262a;
+    --text: #e8e8ea;
+    --muted: #7c7c85;
+    --accent: #ff4d4d;
+    --ok: #4ade80;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+}
+.card.wide { max-width: 680px; }
+
+h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; }
+h2 { font-size: 20px; font-weight: 600; margin: 0 0 20px; }
+p { margin: 0 0 16px; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+
+/* главный экран */
+.code {
+    font-family: "Courier New", monospace;
+    font-size: 72px;
+    letter-spacing: 8px;
+    color: var(--accent);
+    margin: 0 0 8px;
+    text-align: center;
+}
+.error-code {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 24px 0 0;
+}
+
+/* кнопки */
+.btn, button {
+    display: inline-block;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.btn:hover, button:hover { background: var(--accent); color: #fff; }
+button { width: 100%; margin-top: 16px; }
+
+/* вопрос */
+.counter { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.progress { height: 2px; background: var(--border); margin-bottom: 28px; }
+.progress-bar { height: 100%; background: var(--accent); }
+
+.image-box { margin-bottom: 20px; text-align: center; }
+.image-box img { max-width: 100%; max-height: 360px; border-radius: 8px; }
+
+.options { display: grid; gap: 10px; }
+label {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+label:hover { border-color: var(--muted); }
+label:has(input:checked) { border-color: var(--accent); background: #1a1212; }
+input[type="radio"] { display: none; }
+
+/* результат */
+.score { font-size: 40px; font-weight: 600; margin: 0 0 4px; }
+.review { margin-top: 32px; }
+.item {
+    border-left: 2px solid var(--border);
+    padding: 4px 0 4px 14px;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+.item.ok { border-left-color: var(--ok); }
+.item.bad { border-left-color: var(--accent); }
+.item .q { font-weight: 600; margin: 0 0 4px; }
+.item p { margin: 2px 0; }
+.ok-text { color: var(--ok); }
+.bad-text { color: var(--accent); }
+
+@media (max-width: 500px) {
+    .card { padding: 24px 20px; }
+    .code { font-size: 56px; }
+}

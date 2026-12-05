@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card center">
+        <h1 class="code">404</h1>
+        <h2>Упс, ошибка</h2>
+        <p class="muted">Пройди тест ({{ total }} вопросов), чтобы восстановить доступ.</p>
+        <a class="btn" href="{{ url_for('start') }}">Попробовать снова</a>
+        <p class="error-code">ERROR_PAGE_NOT_FOUND</p>
+    </div>
+</body>
+</html>

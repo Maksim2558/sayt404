@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card wide">
+        <p class="counter">Результат</p>
+        <p class="score">{{ score }} из {{ total }}</p>
+        <p class="muted">
+            {{ percent }}% &middot;
+            {% if percent >= 80 %}Ты тру игрок.
+            {% elif percent >= 50 %}Бро тебе надо тренироваться!
+            {% else %}Зачем тебе пк?
+            {% endif %}
+        </p>
+
+        <a class="btn" href="{{ url_for('start') }}">Пройти заново</a>
+
+        <div class="review">
+            <h2>Разбор ответов</h2>
+            {% for d in details %}
+                <div class="item {{ 'ok' if d.ok else 'bad' }}">
+                    <p class="q">{{ loop.index }}. {{ d.text }}</p>
+                    {% if d.ok %}
+                        <p class="ok-text">Верно: {{ d.correct }}</p>
+                    {% else %}
+                        <p class="bad-text">Твой ответ: {{ d.chosen }}</p>
+                        <p class="ok-text">Правильно: {{ d.correct }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
